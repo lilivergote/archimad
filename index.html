@@ -392,10 +392,70 @@
     }
     footer span { color: var(--gold); }
 
+    /* ── HAMBURGER / MOBILE MENU ── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 200;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,15,15,0.98);
+      backdrop-filter: blur(8px);
+      z-index: 150;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .nav-cta {
+      background: var(--gold) !important;
+      color: var(--black) !important;
+      padding: 14px 36px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600 !important;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       nav { padding: 16px 20px; }
       nav .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
       section { padding: 70px 20px; }
       .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
       .form-row { grid-template-columns: 1fr; }
@@ -413,7 +473,18 @@
     <a href="#processus">Processus</a>
     <a href="#contact" class="nav-cta">Prendre contact</a>
   </div>
+  <button class="nav-hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MENU MOBILE -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menu navigation">
+  <a href="#usp" class="mobile-link">Notre approche</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#processus" class="mobile-link">Processus</a>
+  <a href="#contact" class="nav-cta mobile-link">Prendre contact</a>
+</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -616,5 +687,25 @@
   <p>© 2026 <span>ARCHI'M.A.D</span> · Architecte & Maître d'œuvre · Lille & Métropole · <a href="mailto:lecoeur-sofiane@outlook.fr" style="color:#555;text-decoration:none;">lecoeur-sofiane@outlook.fr</a></p>
 </footer>
 
+<script>
+  const hamburger = document.querySelector('.nav-hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+</script>
 </body>
 </html>
